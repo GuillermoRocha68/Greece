@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class - Ancient Greece</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --hobbit-gold: #c5a059;
+            --hobbit-green: #2d4a22;
+            --hobbit-parchment: #fdf6e3;
+        }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f0ebe3;
+            color: #3e2723;
+        }
+        h1, h2, h3, .hobbit-font {
+            font-family: 'Crimson Pro', serif;
+        }
+        .parchment {
+            background-color: var(--hobbit-parchment);
+            border: 2px solid #d4c4a8;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+            background-image: url('https://www.transparenttextures.com/patterns/pinstriped-suit.png');
+        }
+        .btn-hobbit {
+            background-color: var(--hobbit-green);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-hobbit:hover {
+            background-color: #3e662e;
+            transform: translateY(-2px);
+        }
+        .complex-word {
+            text-decoration: underline dotted var(--hobbit-gold);
+            font-weight: 600;
+            cursor: help;
+            color: #795548;
+            position: relative;
+        }
+        .tooltip {
+            visibility: hidden;
+            width: 240px;
+            background-color: #3e2723;
+            color: #fff;
+            text-align: left;
+            border-radius: 8px;
+            padding: 10px;
+            position: absolute;
+            z-index: 50;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -120px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+        .complex-word:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+        .progress-bar-fill {
+            transition: width 0.5s ease-in-out;
+        }
+        .scrambled-item {
+            display: inline-block;
+            cursor: move;
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-green-900">Mr. Rocha’s English Class</h1>
+            <p class="text-lg italic mt-2">"Not all those who wander are lost." — J.R.R. Tolkien</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-gray-300 h-4 rounded-full mb-8 overflow-hidden">
+            <div id="progressBar" class="progress-bar-fill bg-green-700 h-full w-0"></div>
+        </div>
+
+        <!-- Section 0: Student Info -->
+        <section id="section0" class="parchment p-6 rounded-lg mb-8">
+            <h2 class="text-2xl font-bold mb-4 border-b-2 border-yellow-600 pb-2">Student Registration</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block font-semibold mb-1">Full Name:</label>
+                    <input type="text" id="userName" class="w-full p-2 border-2 border-gray-300 rounded focus:border-green-700 outline-none" placeholder="E.g. Pericles of Athens">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Date:</label>
+                    <input type="date" id="workDate" class="w-full p-2 border-2 border-gray-300 rounded focus:border-green-700 outline-none">
+                </div>
+            </div>
+            <button onclick="nextSection(1)" class="mt-6 btn-hobbit px-6 py-2 rounded-lg font-bold">Begin Journey</button>
+        </section>
+
+        <!-- Section 1: Discussion & Vocabulary -->
+        <section id="section1" class="hidden parchment p-6 rounded-lg mb-8">
+            <h2 class="text-2xl font-bold mb-4 border-b-2 border-yellow-600 pb-2">Warm-Up: The Legacy of Greece</h2>
+            <div class="space-y-6 text-lg leading-relaxed">
+                <p>
+                    1. In ancient Athens, only adult male citizens could vote, <span class="complex-word" onmouseenter="speak('Excluding')">excluding<span class="tooltip"><strong>Excluding:</strong> Not including someone or something. <br><em>Sample: The council met to vote, excluding those who were not citizens.</em></span></span> women, enslaved people, and foreigners. Given these <span class="complex-word" onmouseenter="speak('Restrictions')">restrictions<span class="tooltip"><strong>Restrictions:</strong> Rules that limit what you can do. <br><em>Sample: There were heavy restrictions on who could attend the Assembly.</em></span></span>, to what <span class="complex-word" onmouseenter="speak('Extent')">extent<span class="tooltip"><strong>Extent:</strong> The area or degree to which something exists. <br><em>Sample: We must analyze the extent of democracy in ancient times.</em></span></span> can we <span class="complex-word" onmouseenter="speak('Accurately')">accurately<span class="tooltip"><strong>Accurately:</strong> In a way that is correct and true. <br><em>Sample: Historians try to portray the past accurately.</em></span></span> call Athens the "birthplace of democracy"?
+                </p>
+                <textarea id="warmup1" class="w-full p-3 border rounded h-24 mt-2" placeholder="Your thoughts..."></textarea>
+
+                <p>
+                    2. Ancient Greece was not a single country, but a collection of <span class="complex-word" onmouseenter="speak('Independent')">independent<span class="tooltip"><strong>Independent:</strong> Free from outside control. <br><em>Sample: Sparta remained independent despite many external threats.</em></span></span> city-states. What were the main factors that allowed these groups to maintain a shared "Greek" identity, and why do you think they never <span class="complex-word" onmouseenter="speak('United')">united<span class="tooltip"><strong>United:</strong> Joined together for a common purpose. <br><em>Sample: The Greeks united to face the Persian invasion.</em></span></span> into one nation?
+                </p>
+                <textarea id="warmup2" class="w-full p-3 border rounded h-24 mt-2" placeholder="Your thoughts..."></textarea>
+
+                <p>
+                    3. Greek myths often <span class="complex-word" onmouseenter="speak('Justified')">justified<span class="tooltip"><strong>Justified:</strong> Having a good reason for something. <br><em>Sample: Kings felt justified in their rule by claiming divine favor.</em></span></span> social <span class="complex-word" onmouseenter="speak('Hierarchies')">hierarchies<span class="tooltip"><strong>Hierarchies:</strong> Systems where people are ranked one above the other. <br><em>Sample: Social hierarchies in Greece were often based on birthright.</em></span></span>. How did the <span class="complex-word" onmouseenter="speak('Portrayal')">portrayal<span class="tooltip"><strong>Portrayal:</strong> The way someone is described in a story. <br><em>Sample: The portrayal of Zeus showed both power and human emotion.</em></span></span> of gods with human flaws affect the way Greeks viewed their own <span class="complex-word" onmouseenter="speak('Morality')">morality<span class="tooltip"><strong>Morality:</strong> Principles concerning right and wrong behavior. <br><em>Sample: Philosophers often questioned the morality of ancient myths.</em></span></span>?
+                </p>
+                <textarea id="warmup3" class="w-full p-3 border rounded h-24 mt-2" placeholder="Your thoughts..."></textarea>
+
+                <p>
+                    4. In a time of <span class="complex-word" onmouseenter="speak('External')">external<span class="tooltip"><strong>External:</strong> Coming from outside. <br><em>Sample: Foreign wars were the primary external threat to the state.</em></span></span> threat, which <span class="complex-word" onmouseenter="speak('Sustainable')">sustainable<span class="tooltip"><strong>Sustainable:</strong> Able to be maintained at a certain level. <br><em>Sample: Heavy military spending was not always sustainable for the economy.</em></span></span> model do you believe was better: Spartan discipline or Athenian art?
+                </p>
+                <textarea id="warmup4" class="w-full p-3 border rounded h-24 mt-2" placeholder="Your thoughts..."></textarea>
+            </div>
+            <div class="flex justify-between mt-8">
+                <button onclick="prevSection(0)" class="bg-gray-500 text-white px-6 py-2 rounded-lg">Back</button>
+                <button onclick="nextSection(2)" class="btn-hobbit px-6 py-2 rounded-lg font-bold">Continue to Activity 1</button>
+            </div>
+        </section>
+
+        <!-- Activity 1: Reading & MCQs -->
+        <section id="section2" class="hidden parchment p-6 rounded-lg mb-8">
+            <h2 class="text-2xl font-bold mb-4 border-b-2 border-yellow-600 pb-2">Activity 1: The Legend of Greece</h2>
+            
+            <div class="mb-6 bg-black p-2 rounded shadow-lg overflow-hidden">
+                <p class="text-white text-center text-sm font-semibold mb-2">🎬 Lesson Video: Greece</p>
+                <video class="w-full rounded" controls>
+                    <source src="Greece.mp4" type="video/mp4">
+                    Your browser does not support the video tag. Please check if Greece.mp4 is in the same folder as this file.
+                </video>
+            </div>
+
+            <button onclick="toggleText()" class="mb-4 text-blue-800 underline font-semibold">Show/Hide Reading Text</button>
+            <div id="readingText" class="hidden bg-white p-4 border rounded mb-6 text-sm leading-relaxed max-h-60 overflow-y-auto">
+                <p>Art, philosophy, democracy, and heroes. These are just a few achievements of the legendary civilization known as ancient Greece. Originating over 3,400 years ago, ancient Greece was not a single country but a collection of city-states. These city-states shared a common language and religious beliefs, yet they often competed with one another. Athens is celebrated as the birthplace of democracy, where citizens first participated in governance. Meanwhile, Sparta was renowned for its military prowess and strict discipline. The Greeks were also great explorers, establishing colonies across the Mediterranean. Their myths, featuring gods like Zeus and Athena, sought to explain the natural world and human nature. This civilization's influence extended to the Romans and eventually to the modern Western world. Contributions in science, mathematics, and architecture—such as the Parthenon—remain foundational today. With contributions that lasted for millennia, the civilization of ancient Greece is nothing short of legendary.</p>
+            </div>
+
+            <div id="mcqContainer" class="space-y-6">
+                <!-- Questions generated via JS -->
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-4 justify-between">
+                <button onclick="checkMCQ()" class="bg-blue-700 text-white px-4 py-2 rounded">Check Answers</button>
+                <div>
+                    <button onclick="prevSection(1)" class="bg-gray-500 text-white px-6 py-2 rounded-lg">Back</button>
+                    <button onclick="nextSection(3)" class="btn-hobbit px-6 py-2 rounded-lg font-bold">Next Activity</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity 2: TOEFL Sentence Completion -->
+        <section id="section3" class="hidden parchment p-6 rounded-lg mb-8">
+            <h2 class="text-2xl font-bold mb-4 border-b-2 border-yellow-600 pb-2">Activity 2: Greece-themed TOEFL Completion</h2>
+            <p class="mb-4 italic">Complete the sentences with the most appropriate word or phrase concerning Ancient Greece.</p>
+            <div id="toeflContainer" class="space-y-4">
+                <!-- Questions generated via JS -->
+            </div>
+            <div class="mt-6 flex flex-wrap gap-4 justify-between">
+                <button onclick="checkTOEFL()" class="bg-blue-700 text-white px-4 py-2 rounded">Check Answers</button>
+                <div>
+                    <button onclick="prevSection(2)" class="bg-gray-500 text-white px-6 py-2 rounded-lg">Back</button>
+                    <button onclick="nextSection(4)" class="btn-hobbit px-6 py-2 rounded-lg font-bold">Next Activity</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity 3: IELTS Dropdown -->
+        <section id="section4" class="hidden parchment p-6 rounded-lg mb-8">
+            <h2 class="text-2xl font-bold mb-4 border-b-2 border-yellow-600 pb-2">Activity 3: The Golden Age (IELTS)</h2>
+            <div class="bg-white p-6 rounded shadow-inner leading-loose text-md">
+                <p class="mb-4">
+                    Ancient Greece was fundamentally a 
+                    <select id="drop1" class="border-b-2 border-green-700 outline-none">
+                        <option value="">---</option>
+                        <option value="divided">divided</option>
+                        <option value="unified">unified</option>
+                    </select>
+                    and complex landscape, where the geography of mountainous islands and deep valleys prevented the formation of a single central government. For generations, the various city-states lived in a state of constant competition, yet they were linked by a common language and shared religious rituals. However, the rise of the Persian Empire changed everything. The threat of invasion from the east forced the Greeks to set aside their internal differences and form alliances to defend their homeland. When the Persian fleet finally arrived at the shores of Marathon, the Athenians realized they had to 
+                    <select id="drop2" class="border-b-2 border-green-700 outline-none">
+                        <option value="">---</option>
+                        <option value="confront">confront</option>
+                        <option value="flee">flee</option>
+                    </select>
+                    the enemy immediately to ensure the survival of their budding democracy.
+                </p>
+                <p class="mb-4">
+                    The defense of Greece was far from easy. While navigating the politics of military cooperation, the leaders encountered many 
+                    <select id="drop3" class="border-b-2 border-green-700 outline-none">
+                        <option value="">---</option>
+                        <option value="obstacles">obstacles</option>
+                        <option value="agreements">agreements</option>
+                    </select>
+                    that tested their strategic patience and their civic loyalty. From the narrow pass of Thermopylae to the naval clash at Salamis, every moment felt like a decisive turning point for Western civilization. Despite the overwhelming power of the invaders, the Greeks' superior tactics and knowledge of their own rugged terrain kept them resilient. It was a lesson in unity for the fiercely independent city-states, proving that even small forces can repel a massive empire. If they had not 
+                    <select id="drop4" class="border-b-2 border-green-700 outline-none">
+                        <option value="">---</option>
+                        <option value="persisted">persisted</option>
+                        <option value="surrendered">surrendered</option>
+                    </select>
+                    through the darkest years of the war and the burning of Athens, the light of Greek philosophy and art would have surely been extinguished forever. Their victory remains a testament to the power of intellectual freedom against the tide of absolute rule.
+                </p>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-4 justify-between">
+                <button onclick="checkIELTS()" class="bg-blue-700 text-white px-4 py-2 rounded">Check Answers</button>
+                <div>
+                    <button onclick="prevSection(3)" class="bg-gray-500 text-white px-6 py-2 rounded-lg">Back</button>
+                    <button onclick="nextSection(5)" class="btn-hobbit px-6 py-2 rounded-lg font-bold">Final Activity</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity 4: Scrambled Sentences -->
+        <section id="section5" class="hidden parchment p-6 rounded-lg mb-8">
+            <h2 class="text-2xl font-bold mb-4 border-b-2 border-yellow-600 pb-2">Activity 4: Riddle of the Sages (Scramble)</h2>
+            <p class="mb-4">Drag or type to reorder the words into a correct sentence. Click the 🔊 button to listen.</p>
+            <div id="scrambleContainer" class="space-y-8">
+                <!-- Scrambled sentences -->
+            </div>
+            <div class="mt-8 flex flex-wrap gap-4 justify-between">
+                <button onclick="checkScramble()" class="bg-blue-700 text-white px-4 py-2 rounded">Check Sentences</button>
+                <div>
+                    <button onclick="prevSection(4)" class="bg-gray-500 text-white px-6 py-2 rounded-lg">Back</button>
+                    <button onclick="generatePDF()" class="bg-red-700 text-white px-8 py-2 rounded-lg font-bold shadow-lg animate-pulse">Submit & Generate PDF</button>
+                </div>
+            </div>
+        </section>
+
+        <canvas id="scoreChart" class="hidden"></canvas>
+    </div>
+
+    <script>
+        // Data & Logic
+        const mcqData = [
+            { q: "How long ago was ancient Greece born?", a: ["2,000 years", "4,000 years", "1,000 years", "3,400 years"], c: 1 },
+            { q: "What was a 'city-state'?", a: ["A unified nation", "A territory acting as a sovereign nation", "A military barracks", "A religious temple"], c: 1 },
+            { q: "Where was democracy first developed?", a: ["Sparta", "Rome", "Athens", "Mirkwood"], c: 2 },
+            { q: "What did the Greeks establish overseas to expand their empire?", a: ["Libraries", "Colonies", "Olympics", "Banks"], c: 1 },
+            { q: "Which empire was a major foreign invader of Greece?", a: ["Roman", "Persian", "Etruscan", "Macedonian"], c: 1 },
+            { q: "Which city-state was famous for its military pride?", a: ["Athens", "Thebes", "Sparta", "Corinth"], c: 2 },
+            { q: "The Parthenon is an example of what Greek contribution?", a: ["Democracy", "Military strategy", "Architecture", "Philosophy"], c: 2 },
+            { q: "Who were the spiritual beliefs of the Romans influenced by?", a: ["Etruscans and Greeks", "Persians", "Egyptians", "Hobbits"], c: 0 },
+            { q: "What does Greek philosophy primarily explore?", a: ["Only religion", "Reason, ethics, and natural law", "Warfare", "Art history"], c: 1 },
+            { q: "How many modern English words have Greek roots?", a: ["Hundreds", "Thousands", "None", "Ten"], c: 1 }
+        ];
+
+        const toeflData = [
+            { s: "Pericles was ________ for his leadership during the Golden Age.", o: ["celebrated", "celebrate", "celebrating", "celebration"], c: 0 },
+            { s: "The Parthenon has ________ the city of Athens for centuries.", o: ["overlooked", "overlook", "overlooks", "overlooking"], c: 0 },
+            { s: "________ the internal conflicts, the city-states shared a culture.", o: ["Despite", "Although", "However", "Because"], c: 0 },
+            { s: "Socrates is known for his ________ and logical questioning.", o: ["wisdom", "wise", "wisely", "wiser"], c: 0 },
+            { s: "The Spartans were ________ to defend their territory at Thermopylae.", o: ["determined", "determines", "determination", "determining"], c: 0 },
+            { s: "The Olympics had been held ________ many years in honor of Zeus.", o: ["for", "since", "during", "while"], c: 0 },
+            { s: "The Athenian navy arrived ________ to defeat the Persian fleet.", o: ["just in time", "lately", "slowly", "early"], c: 0 },
+            { s: "Alexander's ________ led to the spread of Hellenistic culture.", o: ["conquests", "conquer", "conquering", "conqueror"], c: 0 },
+            { s: "Mt. Olympus is ________ mountain in all of Greek mythology.", o: ["the sacred", "a sacred", "sacredly", "sacredness"], c: 0 },
+            { s: "If the Greeks ________ their differences, they were stronger.", o: ["forgot", "forget", "forgotten", "forgetting"], c: 0 },
+            { s: "The hoplites ________ marched into battle in phalanx formation.", o: ["steadily", "steady", "steadier", "steadiest"], c: 0 },
+            { s: "Greek architecture was ________ than that of many neighboring tribes.", o: ["grander", "grand", "grandest", "grandly"], c: 0 }
+        ];
+
+        const scrambleData = [
+            "athens was the first democratic city in ancient greece",
+            "the city of sparta had a very strong army",
+            "philosophy helps us understand logic and the natural world",
+            "the famous olympic games started in ancient greece long ago",
+            "pericles led athens during its famous and powerful golden age",
+            "the parthenon is a beautiful temple on the high hill",
+            "ancient greece had many great and legendary heroes back then",
+            "alexander the great expanded his empire across many new lands",
+            "greek mythology explains the natural world using many powerful gods",
+            "the brave soldiers fought to defend their independent city states",
+            "homer wrote long poems about the famous trojan war battles",
+            "greek art and architecture influence our modern world even today"
+        ];
+
+        let results = { mcq: 0, toefl: 0, ielts: 0, scramble: 0 };
+
+        window.onload = () => {
+            renderMCQ();
+            renderTOEFL();
+            renderScramble();
+        };
+
+        function speak(text) {
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.rate = 0.9;
+            window.speechSynthesis.speak(msg);
+        }
+
+        function toggleText() {
+            document.getElementById('readingText').classList.toggle('hidden');
+        }
+
+        function nextSection(num) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`section${num}`).classList.remove('hidden');
+            document.getElementById('progressBar').style.width = `${(num / 5) * 100}%`;
+            window.scrollTo(0,0);
+        }
+
+        function prevSection(num) {
+            nextSection(num);
+        }
+
+        function renderMCQ() {
+            const container = document.getElementById('mcqContainer');
+            mcqData.forEach((item, idx) => {
+                let html = `<div class="p-4 bg-white rounded shadow-sm">
+                    <p class="font-bold mb-2">${idx + 1}. ${item.q}</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">`;
+                item.a.forEach((opt, oIdx) => {
+                    html += `<label class="flex items-center space-x-2 cursor-pointer p-2 border rounded hover:bg-gray-50">
+                        <input type="radio" name="mcq${idx}" value="${oIdx}"> <span>${opt}</span>
+                    </label>`;
+                });
+                html += `</div><p id="mcqFeedback${idx}" class="mt-2 text-sm font-bold"></p></div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        function renderTOEFL() {
+            const container = document.getElementById('toeflContainer');
+            toeflData.forEach((item, idx) => {
+                let html = `<div class="flex flex-col space-y-2 p-3 bg-white rounded">
+                    <p>${idx + 1}. ${item.s.replace('________', `<span class="font-bold border-b-2 border-gray-400 px-4" id="toeflDisp${idx}">_______</span>`)}</p>
+                    <div class="flex flex-wrap gap-2">`;
+                item.o.forEach((opt, oIdx) => {
+                    html += `<button onclick="setToefl(${idx}, '${opt}', ${oIdx})" class="px-3 py-1 border rounded text-sm hover:bg-green-100">${opt}</button>`;
+                });
+                html += `</div><input type="hidden" id="toeflAns${idx}"><p id="toeflFeedback${idx}" class="text-xs font-bold"></p></div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        function setToefl(idx, val, oIdx) {
+            document.getElementById(`toeflDisp${idx}`).innerText = val;
+            document.getElementById(`toeflAns${idx}`).value = oIdx;
+        }
+
+        function renderScramble() {
+            const container = document.getElementById('scrambleContainer');
+            scrambleData.forEach((sentence, idx) => {
+                const words = sentence.split(' ').sort(() => Math.random() - 0.5);
+                let html = `<div class="p-4 bg-white rounded border-l-4 border-green-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold">Sentence ${idx + 1}</span>
+                        <button onclick="speak('${sentence}')" class="text-xl">🔊</button>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-3">`;
+                words.forEach(w => {
+                    html += `<span class="bg-gray-200 px-3 py-1 rounded border border-gray-300 scrambled-item">${w}</span>`;
+                });
+                html += `</div>
+                    <input type="text" id="scrambleInput${idx}" class="w-full p-2 border rounded" placeholder="Type the correct order here...">
+                    <p id="scrambleFeedback${idx}" class="mt-1 text-xs font-bold"></p>
+                </div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        function checkMCQ() {
+            let score = 0;
+            mcqData.forEach((item, idx) => {
+                const sel = document.querySelector(`input[name="mcq${idx}"]:checked`);
+                const fb = document.getElementById(`mcqFeedback${idx}`);
+                if (sel && parseInt(sel.value) === item.c) {
+                    score++;
+                    fb.innerText = "✓ Correct!"; fb.className = "mt-2 text-sm font-bold text-green-600";
+                } else {
+                    fb.innerText = "✗ Try again!"; fb.className = "mt-2 text-sm font-bold text-red-600";
+                }
+            });
+            results.mcq = score;
+        }
+
+        function checkTOEFL() {
+            let score = 0;
+            toeflData.forEach((item, idx) => {
+                const ans = document.getElementById(`toeflAns${idx}`).value;
+                const fb = document.getElementById(`toeflFeedback${idx}`);
+                if (ans !== "" && parseInt(ans) === item.c) {
+                    score++;
+                    fb.innerText = "Correct"; fb.className = "text-xs font-bold text-green-600";
+                } else {
+                    fb.innerText = "Incorrect"; fb.className = "text-xs font-bold text-red-600";
+                }
+            });
+            results.toefl = score;
+        }
+
+        function checkIELTS() {
+            let score = 0;
+            const answers = ["divided", "confront", "obstacles", "persisted"];
+            for (let i = 1; i <= 4; i++) {
+                if (document.getElementById(`drop${i}`).value === answers[i - 1]) score++;
+            }
+            results.ielts = score;
+            alert(`You got ${score}/4 in Activity 3!`);
+        }
+
+        function checkScramble() {
+            let score = 0;
+            scrambleData.forEach((s, idx) => {
+                const input = document.getElementById(`scrambleInput${idx}`).value.trim().toLowerCase();
+                const fb = document.getElementById(`scrambleFeedback${idx}`);
+                if (input === s.toLowerCase()) {
+                    score++;
+                    fb.innerText = "Perfect!"; fb.className = "mt-1 text-xs font-bold text-green-600";
+                } else {
+                    fb.innerText = "Incorrect order."; fb.className = "mt-1 text-xs font-bold text-red-600";
+                }
+            });
+            results.scramble = score;
+        }
+
+        async function generatePDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const name = document.getElementById('userName').value || "Anonymous Student";
+            const date = document.getElementById('workDate').value || new Date().toLocaleDateString();
+
+            const totalScore = results.mcq + results.toefl + results.ielts + results.scramble;
+            const maxScore = 10 + 12 + 4 + 12;
+            const percentage = Math.round((totalScore / maxScore) * 100);
+
+            doc.setFontSize(10);
+            doc.setTextColor(100);
+            doc.text("Send PDF results by WhatsApp to Mr. Rocha to get credit: 33-3497-1997", 10, 10);
+            
+            doc.setFontSize(22);
+            doc.setTextColor(45, 74, 34); 
+            doc.text("Mr. Rocha's English Class Report", 10, 25);
+            
+            doc.setFontSize(12);
+            doc.setTextColor(0);
+            doc.text(`Student: ${name}`, 10, 35);
+            doc.text(`Date: ${date}`, 10, 42);
+            doc.text(`Total Performance: ${percentage}%`, 10, 49);
+
+            let feedback = "Great effort! To improve your writing: ";
+            const writing1 = document.getElementById('warmup1').value;
+            if (writing1.length < 20) feedback += "Try to expand your arguments with more 'because' and 'for example' clauses. ";
+            else feedback += "Excellent use of detail in your analytical responses. ";
+
+            doc.autoTable({
+                startY: 55,
+                head: [['Activity', 'Score', 'Max']],
+                body: [
+                    ['Activity 1: Greece (MCQ)', results.mcq, 10],
+                    ['Activity 2: Greece (TOEFL)', results.toefl, 12],
+                    ['Activity 3: Greece (IELTS)', results.ielts, 4],
+                    ['Activity 4: Greece Scramble', results.scramble, 12],
+                ],
+                theme: 'striped',
+                headStyles: { fillColor: [45, 74, 34] }
+            });
+
+            let currentY = doc.lastAutoTable.finalY + 10;
+            doc.setFontSize(14);
+            doc.text("Written Responses & Feedback", 10, currentY);
+            doc.setFontSize(10);
+            doc.text(`Your Text: "${writing1.substring(0, 100)}..."`, 10, currentY + 7);
+            doc.setTextColor(200, 0, 0);
+            doc.text(`Feedback: ${feedback}`, 10, currentY + 15, { maxWidth: 180 });
+
+            const canvas = document.getElementById('scoreChart');
+            new Chart(canvas, {
+                type: 'bar',
+                data: {
+                    labels: ['MCQ', 'TOEFL', 'IELTS', 'Scramble'],
+                    datasets: [{
+                        label: 'Points Scored',
+                        data: [results.mcq, results.toefl, results.ielts, results.scramble],
+                        backgroundColor: '#c5a059'
+                    }]
+                },
+                options: { animation: false }
+            });
+
+            setTimeout(() => {
+                const chartImg = canvas.toDataURL("image/png");
+                doc.addImage(chartImg, 'PNG', 10, currentY + 30, 90, 50);
+                doc.save(`Worksheet_${name.replace(/\s+/g, '_')}.pdf`);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
